@@ -554,10 +554,16 @@ html{transition:background-color .4s}
 }
 @media(max-width:600px){
   .hero-frame{min-height:auto}
-  .hero-in{padding-top:40px}
+  .hero-in{padding-top:calc(var(--hero-ph) - 120px)}
   .hero-cards{grid-template-columns:1fr}
   .hc-photos{min-height:130px}
-  .hero-bg{object-position:58% 30%}
+  /* phones: the photo gets its own band at the top so the pastor's face shows above the headline */
+  .hero-frame{--hero-ph:min(108vw,470px)}
+  .hero-bg{bottom:auto;height:var(--hero-ph);object-position:53% 30%}
+  .hero-shade{background:
+    radial-gradient(60% 30% at 80% 4%,rgba(255,205,120,.4),transparent 70%),
+    linear-gradient(180deg,rgba(6,9,18,.35) 0%,rgba(6,9,18,.05) 14%,rgba(6,9,18,.05) calc(var(--hero-ph) * .55),rgba(6,9,18,.8) calc(var(--hero-ph) - 150px),#0a0d16 calc(var(--hero-ph) - 40px))}
+  .hero-shade::after{display:none}
 }
 
 /* ---------- welcome reel (3D photo carousel) ---------- */
