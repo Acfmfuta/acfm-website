@@ -1,0 +1,9 @@
+# NEVER push the signing key to GitHub. Keep it backed up somewhere private.
+*.keystore
+*.jks
+# Build output (rebuilt every time)
+.gradle/
+build/
+app/build/
+local.properties
+*.idsig

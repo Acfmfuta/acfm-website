@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.acfmfuta.app",
+      "sha256_cert_fingerprints": [
+        "4B:6C:44:10:67:D6:1B:A6:D6:AA:8D:16:65:7C:D1:8A:67:F3:21:FB:87:A2:6C:9C:87:23:45:D5:4D:48:EE:FD"
+      ]
+    }
+  }
+]
