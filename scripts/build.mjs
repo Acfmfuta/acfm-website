@@ -189,13 +189,13 @@ async function build() {
     const src = read(path.join(pagesDir, f));
     const m = src.match(/^<!--page\s+(\{[\s\S]*?\})\s*-->/);
     const meta = m ? JSON.parse(m[1]) : { title: 'ACFM FUTA', nav: '' };
-    if (f === '404.html') meta.noindex = true;
+    if (f === '404.html' || f === 'thank-you.html') meta.noindex = true;
     const body = m ? src.slice(m[0].length) : src;
     const name = f.replace(/\.html$/, '');
     const urlPath = name === 'index' ? '/' : name === '404' ? '/404.html' : `/${name}/`;
     const outPath = name === 'index' ? path.join(OUT, 'index.html') : name === '404' ? path.join(OUT, '404.html') : path.join(OUT, name, 'index.html');
     page({ meta, body, outPath, urlPath });
-    if (name !== '404') urls.push(urlPath);
+    if (name !== '404' && name !== 'thank-you') urls.push(urlPath);
   }
 
   // blog posts

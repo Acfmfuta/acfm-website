@@ -8,3 +8,5 @@ Thumbs.db
 .claude/
 *.log
 brag-output/
+prayer-output/
+edge-profile-*/

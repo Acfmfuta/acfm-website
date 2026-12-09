@@ -6,6 +6,8 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = (n, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Google Apps Script web app (forms-backend/Code.gs). Paste its /exec URL here; empty = use FormSubmit.
+const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycby9EbCSACviz8SkVMBidyv-d_2nT7QcUYM8mrbW85m4KUvBl3DoTHlR91_QWl9HH6IFpA/exec';
 const FORM_ENDPOINT = 'https://formsubmit.co/ajax/acfmfuta@gmail.com';
 const cache = {};
 const getJSON = (n) => cache[n] || (cache[n] = fetch(`/data/${n}.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null));
@@ -444,6 +446,7 @@ async function init() {
 
   excerptsUI();
   forms();
+  thanks();
   motion.watch();
 }
 
@@ -509,11 +512,16 @@ function forms() {
       data._template = 'table'; data._captcha = 'false'; data.source = location.href; if (data.email) data._replyto = data.email;
       btn.disabled = true; status.className = 'form-status'; status.textContent = 'Sending…';
       try {
-        const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        data.form = f.dataset.form;
+        // Apps Script takes text/plain (no CORS preflight); FormSubmit takes JSON.
+        const r = SHEET_ENDPOINT
+          ? await fetch(SHEET_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+          : await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || 'Failed');
-        status.className = 'form-status ok'; status.textContent = f.dataset.form === 'contact' ? 'Received. We are standing with you in prayer. 🙏' : f.dataset.form === 'welcome' ? 'Thank you! We have received your message, and someone from the church will be in touch soon. Watch your email. 🙏' : 'Sent! We will reach out to you shortly.'; f.reset();
-      } catch (err) { status.className = 'form-status err'; status.innerHTML = `Couldn't send right now. Please message us on <a class="link-arrow" href="https://wa.me/2349022031420" target="_blank" rel="noopener">WhatsApp</a> instead.`; }
+        status.className = 'form-status ok'; status.textContent = 'Sent! Taking you on…'; f.reset();
+        location.href = `/thank-you/?form=${encodeURIComponent(f.dataset.form)}`; return;
+      } catch (err) { console.warn('Form not sent:', err && err.message); status.className = 'form-status err'; status.innerHTML = `Couldn't send right now. Please message us on <a class="link-arrow" href="https://wa.me/2349022031420" target="_blank" rel="noopener">WhatsApp</a> instead.`; }
       btn.disabled = false;
     });
   });
@@ -590,6 +598,18 @@ function toTop() {
   b.addEventListener('click', () => { scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); $('#main, main')?.focus?.({ preventScroll: true }); });
   upd();
 }
+// Thank-you page: wording follows the form that was sent.
+function thanks() {
+  const box = $('[data-thanks]'); if (!box) return;
+  const kind = new URLSearchParams(location.search).get('form');
+  const copy = {
+    contact: ['Thank you. <em>We are praying with you.</em>', 'Your message has reached the pastorate. Every prayer request is treated with care and confidentiality, and someone will get back to you soon.'],
+    welcome: ['You are <em>welcome home.</em>', 'Thank you for saying hello. Someone from the church will reach out to you soon. Our Sunday service is at 9:00 AM at the ACFM Auditorium, FUTA Southgate, Akure.'],
+    join: ['Thank you for <em>stepping up.</em>', 'The unit head has your details and will reach out to you shortly.'],
+  }[kind];
+  if (copy) { $('[data-thanks-title]', box).innerHTML = copy[0]; $('[data-thanks-text]', box).textContent = copy[1]; }
+}
 window.acfm = { nextOcc, fmtTime, naira };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { init(); toTop(); }); else { init(); toTop(); }
 })();
+
