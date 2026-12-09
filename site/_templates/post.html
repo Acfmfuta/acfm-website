@@ -1,0 +1,18 @@
+<div class="reading-bar" data-reading-bar></div>
+<article>
+  <section class="page-hero">
+    <div class="wrap stack" style="max-width:820px">
+      <a class="link-arrow fade-in" href="/blog/" style="flex-direction:row-reverse;justify-content:flex-end"><span>All posts</span><svg style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></a>
+      <div class="row fade-in" style="--d:1"><span class="badge">{{category}}</span>{{seriesBadge}}</div>
+      <h1 class="h1 fade-in" style="--d:2">{{postTitle}}</h1>
+      <div class="article-meta fade-in" style="--d:3"><span>{{author}}</span><span>·</span><time datetime="{{date}}">{{dateLabel}}</time><span>·</span><span>{{minutes}} min read</span></div>
+      <div class="row fade-in" style="--d:4"><button class="btn btn-sm" data-share data-title="{{postTitleAttr}}"><svg><use href="#i-share"/></svg>Share</button>{{audioBtn}}</div>
+    </div>
+  </section>
+  <div class="section tight"><div class="wrap">
+    <div class="article" data-article>{{body}}</div>
+  </div></div>
+</article>
+<section class="section tight"><div class="wrap">
+  <div class="grid g-2" style="max-width:820px;margin:0 auto">{{prevNext}}</div>
+</div></section>

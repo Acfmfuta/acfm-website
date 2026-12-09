@@ -1,0 +1,275 @@
+{
+  "services": [
+    {
+      "id": "sunday",
+      "name": "Glorious Sunday Service",
+      "kind": "weekly",
+      "rule": "weekly",
+      "weekday": 0,
+      "nth": 0,
+      "time": "09:00",
+      "durationMins": 210,
+      "live": true,
+      "summary": "Worship, the Word and fellowship — every Sunday morning.",
+      "image": "/assets/uploads/banners/sunday-service.webp"
+    },
+    {
+      "id": "bible-study",
+      "name": "Bible Study",
+      "kind": "weekly",
+      "rule": "weekly",
+      "weekday": 2,
+      "nth": 0,
+      "time": "17:30",
+      "durationMins": 105,
+      "live": true,
+      "summary": "Verse-by-verse teaching from our study manuals. Bring your Bible and a notebook.",
+      "image": "/assets/uploads/banners/service-times.webp"
+    },
+    {
+      "id": "prayer-meeting",
+      "name": "Prayer Meeting",
+      "kind": "weekly",
+      "rule": "weekly",
+      "weekday": 4,
+      "nth": 0,
+      "time": "17:30",
+      "durationMins": 105,
+      "live": true,
+      "summary": "A midweek altar of prayer for our lives, our church, FUTA and the nation.",
+      "image": "/assets/uploads/banners/weekly-services.webp"
+    },
+    {
+      "id": "thanksgiving-sunday",
+      "name": "Thanksgiving Sunday · Power Service",
+      "kind": "monthly",
+      "rule": "monthly",
+      "weekday": 0,
+      "nth": 1,
+      "time": "09:00",
+      "durationMins": 240,
+      "live": true,
+      "summary": "Every first Sunday we come before God with special thanksgiving for the new month.",
+      "image": "/assets/uploads/banners/first-sundays.webp"
+    },
+    {
+      "id": "prayerfest",
+      "name": "PrayerFest Sunday",
+      "kind": "monthly",
+      "rule": "monthly",
+      "weekday": 0,
+      "nth": 2,
+      "time": "09:00",
+      "durationMins": 240,
+      "live": true,
+      "summary": "Every second Sunday is given entirely to prayer — we pray all through the service.",
+      "image": "/assets/uploads/banners/second-sundays.webp"
+    },
+    {
+      "id": "food-in-the-house",
+      "name": "Food in the House Offering",
+      "kind": "monthly",
+      "rule": "monthly",
+      "weekday": 0,
+      "nth": 4,
+      "time": "09:00",
+      "durationMins": 240,
+      "live": true,
+      "summary": "Every fourth Sunday we bring food into the house of God (Malachi 3:10), in cash or in kind. Cash: transfer to the church main account with the description FOOD IN THE HOUSE. Kind: bring foodstuff and provisions to church.",
+      "image": "/assets/uploads/people/welfare-unit.webp"
+    },
+    {
+      "id": "miracle-overflow",
+      "name": "Miracle Overflow",
+      "kind": "monthly",
+      "rule": "monthly",
+      "weekday": 4,
+      "nth": 1,
+      "time": "17:30",
+      "durationMins": 150,
+      "live": true,
+      "summary": "Our special first-Thursday-of-the-month service of miracles, healing and divine intervention.",
+      "image": "/assets/uploads/banners/special-programme-3.webp"
+    },
+    {
+      "id": "festival-of-deliverance",
+      "name": "Festival of Deliverance",
+      "kind": "monthly",
+      "rule": "monthly",
+      "weekday": 5,
+      "nth": 1,
+      "time": "22:00",
+      "durationMins": 360,
+      "live": true,
+      "summary": "A night vigil of deliverance and prayer — first Friday of every month, 10pm till dawn.",
+      "image": "/assets/uploads/banners/special-programme-5-festival-of-deliverance.webp"
+    },
+    {
+      "id": "businessmen-summit",
+      "name": "Businessmen & Artisans Prayer Summit",
+      "kind": "monthly",
+      "rule": "monthly",
+      "weekday": 0,
+      "nth": -1,
+      "time": "17:00",
+      "durationMins": 120,
+      "live": false,
+      "summary": "Every last Sunday, 5pm — prayer for traders, business owners, artisans and every work of our hands.",
+      "image": "/assets/uploads/banners/special-programme-4-every-last-sunday.webp"
+    },
+    {
+      "id": "youth-prays",
+      "name": "Youth Prays",
+      "kind": "periodic",
+      "rule": "announced",
+      "weekday": 5,
+      "nth": 0,
+      "time": "21:00",
+      "durationMins": 180,
+      "live": false,
+      "summary": "Our monthly youth prayer night. Theme and date are announced in church and on our socials.",
+      "image": "/assets/uploads/banners/special-programme-1-youth-prayer-metting.webp"
+    },
+    {
+      "id": "breaking-of-bread",
+      "name": "Breaking of Bread · The Lord's Supper",
+      "kind": "periodic",
+      "rule": "announced",
+      "weekday": 4,
+      "nth": 0,
+      "time": "18:00",
+      "durationMins": 120,
+      "live": false,
+      "summary": "A holy communion service in remembrance of the Lord. Dates are announced ahead of time.",
+      "image": "/assets/uploads/banners/special-programme-2.webp"
+    }
+  ],
+  "leaders": [
+    {
+      "name": "Pastor & Mrs Sunday Ogbeye",
+      "role": "Lead Resident Pastor",
+      "photo": "/assets/uploads/people/pastor-and-mrs-sunday-ogbeye-lead-resident-pastor.webp",
+      "featured": true,
+      "bio": "Pastor Sunday Ogbeye and his wife lead ACFM FUTA Assembly as resident pastors. Together they shepherd the congregation with a passion for sound doctrine (Titus 2:1), a strong prayer altar and a heart for raising young people — students and families alike — who are rooted in Christ and excellent in every sphere of life."
+    },
+    {
+      "name": "Prophet Alo Feranmi",
+      "role": "Prophet",
+      "photo": "/assets/uploads/people/prophet-alo-feranmi.webp",
+      "featured": false,
+      "bio": "Prophet Alo Feranmi serves the assembly in the prophetic ministry, leading the church in intercession, the ministry of the Word and seasons of prayer such as our deliverance services."
+    },
+    {
+      "name": "Evangelist Afolayan Damilola",
+      "role": "Evangelist",
+      "photo": "/assets/uploads/people/evangelist-afolayan-damilola.webp",
+      "featured": false,
+      "bio": "Evangelist Afolayan Damilola carries the soul-winning burden of the church — leading outreaches, follow-up of new converts and the evangelism drive on campus and in our community."
+    },
+    {
+      "name": "Bro Tobi Fabiyi",
+      "role": "Youth Leader",
+      "photo": "/assets/uploads/people/bro-tobi-fabiyi-youth-leader.webp",
+      "featured": false,
+      "bio": "Bro Tobi Fabiyi leads the Youth Department, coordinating Youth Prays, retreats and the many ways our young people serve God with their gifts."
+    }
+  ],
+  "units": [
+    {
+      "id": "library",
+      "name": "Library Unit",
+      "icon": "book",
+      "photo": "/assets/uploads/people/library-unit.webp",
+      "tagline": "See Mrs Folake, our librarian, at any service.",
+      "description": "Our church library holds Christian books, devotionals and study materials for every member. To borrow a book, speak to the church librarian, Mrs Folake, during service. She will agree a return date with you.",
+      "librarian": true
+    },
+    {
+      "id": "bible-study",
+      "name": "Bible Study Unit",
+      "icon": "scroll",
+      "photo": "/assets/uploads/people/excerpt.webp",
+      "tagline": "Join us at Bible Study. Be part of our unit.",
+      "description": "The Bible Study Unit prepares our weekly study manuals, coordinates Tuesday Bible Study and helps every believer grow in understanding. If you love the Word, serve God with us."
+    },
+    {
+      "id": "media",
+      "name": "Media Unit",
+      "icon": "camera",
+      "photo": "/assets/uploads/people/media-unit.webp",
+      "tagline": "Take the Gospel beyond the four walls.",
+      "description": "Photography, design, live streaming, video editing and our social pages — the Media Unit carries every service to YouTube, Facebook and Telegram."
+    },
+    {
+      "id": "technical",
+      "name": "Technical Unit",
+      "icon": "sliders",
+      "photo": "/assets/uploads/people/technical-unit.webp",
+      "tagline": "Every word clearly heard.",
+      "description": "The Technical Unit runs the sound system, microphones, instruments, power and projection so that worship flows and every word of the message is clearly heard."
+    },
+    {
+      "id": "choir",
+      "name": "Choir Unit",
+      "icon": "music",
+      "photo": "/assets/uploads/people/choir-unit.webp",
+      "tagline": "Bring forth thy praise.",
+      "description": "Our choir leads the congregation into the presence of God through hymns, praise and ministrations. Singers and instrumentalists are welcome to audition."
+    },
+    {
+      "id": "sanitation",
+      "name": "Sanitation Unit",
+      "icon": "sparkle",
+      "photo": "/assets/uploads/people/sanitation-unit.webp",
+      "tagline": "Keeping God's house beautiful.",
+      "description": "The Sanitation Unit keeps the auditorium, toilets and surroundings clean and welcoming for every service — a beautiful, quiet ministry of service."
+    },
+    {
+      "id": "ushering",
+      "name": "Ushering Unit",
+      "icon": "users",
+      "photo": "/assets/uploads/people/ushering-unit.webp",
+      "tagline": "The first smile in the house of God.",
+      "description": "Ushers welcome every worshipper, guide seating, keep order during service and help with offerings. If you love people and order, serve God with us."
+    },
+    {
+      "id": "prayer-band",
+      "name": "Prayer Band",
+      "icon": "flame",
+      "photo": "/assets/uploads/people/prayer-band.webp",
+      "tagline": "Standing in the gap for the church.",
+      "description": "The Prayer Band covers every service, programme and member in prayer. Join us to intercede for the church, the campus and the nation."
+    },
+    {
+      "id": "welfare",
+      "name": "Welfare Unit",
+      "icon": "heart",
+      "photo": "/assets/uploads/people/welfare-unit.webp",
+      "tagline": "Caring for the household of faith.",
+      "description": "The Welfare Unit looks after members in need, organises refreshments and supports the Food in the House offering. Serve God by caring for His people."
+    }
+  ],
+  "departments": [
+    {
+      "id": "children",
+      "name": "Children Department",
+      "photo": "/assets/uploads/people/children-department.webp",
+      "ages": "Ages 0 – 12",
+      "description": "Bible stories, memory verses, songs and loving teachers. Our children learn to know and love Jesus while their parents worship."
+    },
+    {
+      "id": "teenagers",
+      "name": "Teenagers Department",
+      "photo": "/assets/uploads/people/teenagers-department.webp",
+      "ages": "Ages 13 – 19",
+      "description": "A safe, fun and serious space where teenagers ask real questions, grow in faith and prepare for purpose, career and destiny."
+    },
+    {
+      "id": "youth",
+      "name": "Youth Department",
+      "photo": "/assets/uploads/people/youth-department.webp",
+      "ages": "Students & young adults",
+      "description": "FUTA students and young professionals growing together through Youth Prays, retreats, mentorship and service."
+    }
+  ]
+}

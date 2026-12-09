@@ -1,0 +1,149 @@
+{
+  "title": "Children & Teenagers End-of-Year Programme",
+  "start": "2026-12-20T09:00",
+  "end": "2026-12-20T18:00",
+  "timeLabel": "",
+  "venue": "Church Auditorium, ACFM FUTA",
+  "banner": "/assets/uploads/programmes/children-2026-main.webp",
+  "theme": "",
+  "featured": true,
+  "summary": "Our children and teenagers close the year with a two-day celebration of praise, the Word, gifts and good food. Help us raise ₦450,000 to make it unforgettable for every child.",
+  "body": "Every December we celebrate the little ones and teenagers the Lord has entrusted to us. This year's end-of-year programme holds on **Sunday, 20th December 2026** at the church auditorium, with a feeding plan for about 100 children on day one and 150 people on day two.\n\nWe need a total of **₦450,000**. The full breakdown is below, so you can see exactly what your gift provides.\n\nPlease give only into the programme account on this page, and use the narration **CHILDREN 2026**.",
+  "donation": {
+    "enabled": true,
+    "goal": 450000,
+    "raised": 0,
+    "accountId": "children-2026",
+    "narration": "CHILDREN 2026"
+  },
+  "registerUrl": "",
+  "needs": [
+    {
+      "title": "Day 1: egg buns for 100 children",
+      "items": [
+        {
+          "item": "Flour (bulk)",
+          "qty": "8 kg",
+          "cost": 17000
+        },
+        {
+          "item": "Eggs (dough + boiled)",
+          "qty": "2 crates",
+          "cost": 11000
+        },
+        {
+          "item": "Sugar, butter, nutmeg and milk",
+          "qty": "1 lot",
+          "cost": 12000
+        },
+        {
+          "item": "Baking powder and salt",
+          "qty": "1 lot",
+          "cost": 1000
+        },
+        {
+          "item": "Frying oil",
+          "qty": "4 litres",
+          "cost": 9500
+        },
+        {
+          "item": "Packaging and gas",
+          "qty": "110 pcs",
+          "cost": 11000
+        }
+      ]
+    },
+    {
+      "title": "Day 2: jollof and fried rice for 150",
+      "items": [
+        {
+          "item": "Rice, half bag (25 kg)",
+          "qty": "Half bag",
+          "cost": 39000
+        },
+        {
+          "item": "Beef (1 small piece each)",
+          "qty": "10 kg",
+          "cost": 68000
+        },
+        {
+          "item": "Tomatoes, pepper and onions",
+          "qty": "1 lot",
+          "cost": 28000
+        },
+        {
+          "item": "Tomato paste, seasoning and curry",
+          "qty": "1 lot",
+          "cost": 18000
+        },
+        {
+          "item": "Vegetable oil",
+          "qty": "8 litres",
+          "cost": 18000
+        },
+        {
+          "item": "Carrots, peas and corn",
+          "qty": "1 lot",
+          "cost": 14000
+        },
+        {
+          "item": "Drinks (35cl)",
+          "qty": "13 packs",
+          "cost": 22000
+        },
+        {
+          "item": "Pure water",
+          "qty": "3 bags",
+          "cost": 3000
+        },
+        {
+          "item": "Plates, spoons and gas",
+          "qty": "160 pcs",
+          "cost": 20000
+        }
+      ]
+    },
+    {
+      "title": "Adults, packaging, gifts and honorarium",
+      "items": [
+        {
+          "item": "Biscuits for adults",
+          "qty": "3 cartons",
+          "cost": 24000
+        },
+        {
+          "item": "Takeaway plates (extra)",
+          "qty": "",
+          "cost": 12000
+        },
+        {
+          "item": "Takeaway gifts",
+          "qty": "",
+          "cost": 35000
+        },
+        {
+          "item": "Honorarium",
+          "qty": "",
+          "cost": 70000
+        },
+        {
+          "item": "Transport to market",
+          "qty": "",
+          "cost": 10000
+        },
+        {
+          "item": "Contingency",
+          "qty": "",
+          "cost": 7500
+        }
+      ]
+    }
+  ],
+  "hideTime": true,
+  "photos": [
+    "/assets/uploads/programmes/children-2026-1.webp",
+    "/assets/uploads/programmes/children-2026-2.webp",
+    "/assets/uploads/programmes/children-2026-3.webp",
+    "/assets/uploads/programmes/children-2026-4.webp"
+  ]
+}

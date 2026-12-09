@@ -1,0 +1,244 @@
+{
+  "headline": "Arise and build",
+  "scripture": "Let us rise up and build. So they strengthened their hands for this good work. — Nehemiah 2:18",
+  "description": "We are renovating and raising a befitting two-storey house of worship for ACFM FUTA Assembly at Apatapiti Layout, FUTA Southgate — a home for worship, the teaching of the Word, our children and teenagers, and every student the Lord sends our way at FUTA.",
+  "goal": 50000000,
+  "raised": 1050000,
+  "showProgress": true,
+  "renders": [
+    {
+      "image": "/assets/uploads/building/render-front-left.webp",
+      "caption": "Proposed church, front view with parking"
+    },
+    {
+      "image": "/assets/uploads/building/render-front.webp",
+      "caption": "Main entrance"
+    },
+    {
+      "image": "/assets/uploads/building/render-side.webp",
+      "caption": "Side elevation"
+    }
+  ],
+  "plans": [
+    {
+      "image": "/assets/uploads/building/site-plan.webp",
+      "title": "Site plan",
+      "caption": "The proposed renovation on the church plot, with parking and green areas."
+    },
+    {
+      "image": "/assets/uploads/building/ground-floor-plan.webp",
+      "title": "Ground floor plan",
+      "caption": "The main church hall, altar and stairs to the gallery."
+    },
+    {
+      "image": "/assets/uploads/building/first-floor-plan.webp",
+      "title": "First floor plan",
+      "caption": "The gallery level with extra seating."
+    }
+  ],
+  "estimateTitle": "Rough estimate from the renovation proposal",
+  "estimateNote": "These figures come from the renovation proposal prepared for the church. Prices of building materials change often, so the overall target is higher than this rough estimate.",
+  "materials": [
+    {
+      "item": "Blocks",
+      "qty": "2,000",
+      "unitPrice": 800,
+      "total": 1600000
+    },
+    {
+      "item": "20mm reinforcement bar",
+      "qty": "34",
+      "unitPrice": 19500,
+      "total": 663000
+    },
+    {
+      "item": "16mm reinforcement bar",
+      "qty": "260",
+      "unitPrice": 13000,
+      "total": 3380000
+    },
+    {
+      "item": "12mm reinforcement bar",
+      "qty": "75",
+      "unitPrice": 9500,
+      "total": 712000
+    },
+    {
+      "item": "8mm reinforcement bar",
+      "qty": "30",
+      "unitPrice": 5500,
+      "total": 165000
+    },
+    {
+      "item": "Cement",
+      "qty": "140 bags (7 tons)",
+      "unitPrice": 11000,
+      "total": 1540000
+    },
+    {
+      "item": "Granite",
+      "qty": "40 tons",
+      "unitPrice": 13500,
+      "total": 540000
+    },
+    {
+      "item": "Sand",
+      "qty": "3 loads",
+      "unitPrice": 160000,
+      "total": 480000
+    },
+    {
+      "item": "Stone dust",
+      "qty": "20 tons",
+      "unitPrice": 10000,
+      "total": 200000
+    },
+    {
+      "item": "Plywood / board for formwork",
+      "qty": "15",
+      "unitPrice": 30000,
+      "total": 450000
+    },
+    {
+      "item": "H-beam / iron structure",
+      "qty": "21",
+      "unitPrice": 170000,
+      "total": 3570000
+    },
+    {
+      "item": "Z-purlins",
+      "qty": "70",
+      "unitPrice": 12000,
+      "total": 840000
+    },
+    {
+      "item": "Roofing shingles",
+      "qty": "50–56",
+      "unitPrice": 65000,
+      "total": 3640000
+    },
+    {
+      "item": "Aluminium windows",
+      "qty": "",
+      "unitPrice": 0,
+      "total": 300000
+    },
+    {
+      "item": "Paint",
+      "qty": "25",
+      "unitPrice": 19500,
+      "total": 487500
+    },
+    {
+      "item": "Suspended ceiling",
+      "qty": "",
+      "unitPrice": 0,
+      "total": 1500000
+    },
+    {
+      "item": "Electrical wires, cables and accessories",
+      "qty": "",
+      "unitPrice": 0,
+      "total": 160000
+    },
+    {
+      "item": "Scaffold (purchase or rental)",
+      "qty": "",
+      "unitPrice": 0,
+      "total": 250000
+    },
+    {
+      "item": "3×4 timber",
+      "qty": "6",
+      "unitPrice": 1700,
+      "total": 10200
+    },
+    {
+      "item": "2×4 timber",
+      "qty": "36",
+      "unitPrice": 1350,
+      "total": 48600
+    },
+    {
+      "item": "2×3 timber",
+      "qty": "50",
+      "unitPrice": 700,
+      "total": 35000
+    },
+    {
+      "item": "Nails (4\", 3\" and 2½\")",
+      "qty": "",
+      "unitPrice": 0,
+      "total": 120000
+    },
+    {
+      "item": "Miscellaneous",
+      "qty": "",
+      "unitPrice": 0,
+      "total": 300000
+    }
+  ],
+  "workmanship": [
+    {
+      "item": "Removal of existing roof",
+      "cost": 350000
+    },
+    {
+      "item": "Breaking of walls, pillars and beams",
+      "cost": 150000
+    },
+    {
+      "item": "Reinforcement for pillars, beams and slab",
+      "cost": 600000
+    },
+    {
+      "item": "Casting of pillars, beams and slab",
+      "cost": 550000
+    },
+    {
+      "item": "Block setting",
+      "cost": 850000
+    },
+    {
+      "item": "Aluminium window works",
+      "cost": 450000
+    },
+    {
+      "item": "Plastering",
+      "cost": 450000
+    },
+    {
+      "item": "Tiling",
+      "cost": 350000
+    },
+    {
+      "item": "Roofing",
+      "cost": 1200000
+    },
+    {
+      "item": "Painting",
+      "cost": 450000
+    },
+    {
+      "item": "Suspended ceiling works",
+      "cost": 750000
+    },
+    {
+      "item": "Electrical work",
+      "cost": 170000
+    },
+    {
+      "item": "Removal of windows before work begins",
+      "cost": 80000
+    },
+    {
+      "item": "Concrete mixer rental",
+      "cost": 150000
+    },
+    {
+      "item": "Preliminaries",
+      "cost": 400000
+    }
+  ],
+  "phases": []
+}

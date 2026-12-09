@@ -1,0 +1,387 @@
+# ACFM FUTA content editor (Sveltia CMS — compatible with Decap/Netlify CMS)
+# Editors sign in at https://acfmfuta.org/admin/ with their GitHub account.
+backend:
+  name: github
+  repo: Acfmfuta/acfm-website
+  branch: main
+  commit_messages:
+    create: "Add {{collection}} “{{slug}}”"
+    update: "Update {{collection}} “{{slug}}”"
+    delete: "Remove {{collection}} “{{slug}}”"
+    uploadMedia: "Upload “{{path}}”"
+    deleteMedia: "Delete “{{path}}”"
+
+site_url: https://acfmfuta.org
+display_url: https://acfmfuta.org
+logo_url: /assets/img/icon-192.png
+media_folder: site/assets/uploads/media
+public_folder: /assets/uploads/media
+# Photos are converted to WebP and resized as they are uploaded, so the website stays fast
+media_libraries:
+  default:
+    config:
+      max_file_size: 200000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 2000
+          height: 2000
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ---------------------------------------------------------------- PROGRAMMES
+  - name: programs
+    label: "📅 Programmes & events"
+    label_singular: Programme
+    description: "Upcoming programmes. Each one gets its own page at acfmfuta.org/programmes/<name>/, and disappears from the lists automatically after its end date."
+    folder: content/programs
+    format: json
+    extension: json
+    create: true
+    slug: "{{year}}-{{slug}}"
+    sortable_fields: [start, title]
+    summary: "{{start | date('D MMM YYYY')}} — {{title}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: theme, label: "Theme / scripture (optional)", widget: string, required: false }
+      - { name: start, label: "Starts (date & time)", widget: datetime, format: "YYYY-MM-DDTHH:mm", picker_utc: false }
+      - { name: end, label: "Ends (date & time) — the programme is hidden after this", widget: datetime, format: "YYYY-MM-DDTHH:mm", picker_utc: false }
+      - { name: timeLabel, label: "Time as people should read it (e.g. 5:30 PM daily)", widget: string, required: false }
+      - { name: hideTime, label: "Hide the time (time not fixed yet)", widget: boolean, default: false, required: false }
+      - { name: venue, label: Venue, widget: string, default: "Church Auditorium, ACFM FUTA" }
+      - { name: banner, label: "Banner / flyer", widget: image, required: false, media_folder: /site/assets/uploads/banners, public_folder: /assets/uploads/banners }
+      - { name: summary, label: "Short summary (1–2 lines)", widget: text }
+      - { name: photos, label: "More photos for the programme page", widget: list, required: false, field: { name: photo, label: Photo, widget: image, media_folder: /site/assets/uploads/programmes, public_folder: /assets/uploads/programmes } }
+      - { name: body, label: "Full details", widget: markdown, required: false }
+      - { name: featured, label: "Show on home page", widget: boolean, default: true }
+      - name: donation
+        label: Donations for this programme
+        widget: object
+        collapsed: true
+        fields:
+          - { name: enabled, label: "Ask for donations?", widget: boolean, default: false }
+          - { name: goal, label: "Target amount (₦)", widget: number, value_type: int, default: 0 }
+          - { name: raised, label: "Amount raised so far (₦)", widget: number, value_type: int, default: 0 }
+          - { name: accountId, label: "Account to pay into (add special accounts under Church info → Accounts first)", widget: relation, collection: pages, file: settings, value_field: "accounts.*.id", search_fields: ["accounts.*.label", "accounts.*.number"], display_fields: ["accounts.*.label"], required: false }
+          - { name: narration, label: "Transfer narration to use", widget: string, required: false }
+      - name: needs
+        label: "Needs / budget breakdown (optional)"
+        widget: list
+        required: false
+        collapsed: true
+        label_singular: Group
+        summary: "{{title}}"
+        fields:
+          - { name: title, label: "Group title (e.g. Day 1: snacks)", widget: string }
+          - name: items
+            label: Items
+            widget: list
+            label_singular: Item
+            summary: "{{item}} — ₦{{cost}}"
+            fields:
+              - { name: item, label: Item, widget: string }
+              - { name: qty, label: Quantity, widget: string, required: false }
+              - { name: cost, label: "Cost (₦)", widget: number, value_type: int }
+      - { name: registerUrl, label: "Registration link (optional)", widget: string, required: false }
+
+  # ---------------------------------------------------------------- SERMONS
+  - name: sermons
+    label: "🎧 Sermons (audio)"
+    label_singular: Sermon
+    description: "Upload audio messages. YouTube livestreams are added to the website automatically."
+    folder: content/sermons
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{preacher}}"
+    sortable_fields: [date, title, preacher]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: preacher, label: Preacher, widget: string, default: "Pastor Sunday Ogbeye" }
+      - { name: date, label: "Date preached", widget: datetime, format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: series, label: "Topic / series", widget: string, required: false }
+      - { name: audio, label: "Audio file (MP3)", widget: file, media_folder: /site/assets/audio, public_folder: /assets/audio, required: false }
+      - { name: youtube, label: "YouTube link (optional)", widget: string, required: false }
+      - { name: cover, label: "Cover image / message banner", widget: image, required: false }
+      - { name: durationSecs, label: "Length in seconds (optional)", widget: number, value_type: int, required: false }
+      - { name: notes, label: "Linked study note / transcript", widget: relation, collection: blog, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false }
+      - { name: description, label: Description, widget: text, required: false }
+      - { name: order, label: "Sort order (higher shows first when no date)", widget: number, value_type: int, default: 0, required: false }
+
+  # ---------------------------------------------------------------- SERMON EXCERPTS
+  - name: excerpts
+    label: "✨ Sermon excerpts (graphics)"
+    label_singular: Excerpt
+    description: "Sermon graphics. They show in the slider on the home page and on acfmfuta.org/sermons/excerpts/."
+    folder: content/excerpts
+    format: json
+    extension: json
+    create: true
+    slug: "{{year}}-{{slug}}"
+    summary: "{{title}} — {{preacher}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: image, label: "Graphic", widget: image, media_folder: /site/assets/uploads/excerpts, public_folder: /assets/uploads/excerpts }
+      - { name: preacher, label: Preacher, widget: string, required: false }
+      - { name: series, label: "Message / series", widget: string, required: false }
+      - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: order, label: "Sort order (higher shows first)", widget: number, value_type: int, default: 0, required: false }
+
+  # ---------------------------------------------------------------- GIFTS
+  - name: donations
+    label: "💛 Recorded gifts"
+    label_singular: Gift
+    description: "Record real gifts here (finance team only). Gifts from the last 60 days appear in the 'Recent gifts' feed. Untick 'Show name' to keep a giver anonymous."
+    folder: content/donations
+    format: json
+    extension: json
+    create: true
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{date}} — {{name}} — ₦{{amount}}"
+    sortable_fields: [date, amount]
+    fields:
+      - { name: name, label: "Giver's name as it should appear (e.g. Sister Peace)", widget: string, required: false }
+      - { name: showName, label: "Show name publicly", widget: boolean, default: true }
+      - { name: amount, label: "Amount (₦)", widget: number, value_type: int }
+      - { name: purpose, label: "Towards (e.g. the building project)", widget: string, required: false }
+      - { name: date, label: "Date and time received", widget: datetime, format: "YYYY-MM-DDTHH:mm", picker_utc: false }
+
+  # ---------------------------------------------------------------- BLOG
+  - name: blog
+    label: "📝 Blog, sermon notes & study manuals"
+    label_singular: Post
+    folder: content/blog
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    summary: "{{date | date('D MMM YYYY')}} — {{title}}"
+    sortable_fields: [date, title, category]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+      - { name: author, label: Author, widget: string, default: "ACFM FUTA" }
+      - { name: category, label: Category, widget: select, options: ["Bible Study", "Sermon Notes", "Seminar", "Devotional", "Teenagers Manual", "Announcement", "Testimony"], default: "Sermon Notes" }
+      - { name: series, label: "Series / theme", widget: string, required: false }
+      - { name: cover, label: "Cover image (optional)", widget: image, required: false }
+      - { name: excerpt, label: "Short summary", widget: text }
+      - { name: body, label: Body, widget: markdown }
+      - { name: draft, label: "Draft (hide from website)", widget: boolean, default: false, required: false }
+
+  # ---------------------------------------------------------------- SINGLE FILES
+  - name: pages
+    label: "⚙️ Church info & settings"
+    editor: { preview: false }
+    files:
+      - name: gallery
+        label: "🖼️ Gallery"
+        file: content/gallery.json
+        fields:
+          - name: albums
+            label: Albums
+            widget: list
+            label_singular: Album
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: "Album title", widget: string }
+              - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", time_format: false, required: false }
+              - { name: description, label: Description, widget: string, required: false }
+              - name: photos
+                label: Photos
+                widget: list
+                label_singular: Photo
+                summary: "{{caption}}"
+                fields:
+                  - { name: image, label: Photo, widget: image, media_folder: /site/assets/uploads/gallery, public_folder: /assets/uploads/gallery }
+                  - { name: caption, label: Caption, widget: string, required: false }
+
+      - name: settings
+        label: "💳 Accounts, socials, live stream & partnership"
+        file: content/settings.json
+        fields:
+          - { name: churchName, label: "Church name", widget: string }
+          - { name: shortName, label: "Short name", widget: string }
+          - { name: assembly, label: Assembly, widget: string }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: motto, label: Motto, widget: string }
+          - { name: anchorScripture, label: "Anchor scripture", widget: string }
+          - { name: address, label: Address, widget: text }
+          - { name: mapQuery, label: "Map search text", widget: string }
+          - { name: email, label: Email, widget: string }
+          - { name: phone, label: Phone, widget: string }
+          - { name: hotline, label: "Church hotline (shown for partnership)", widget: string }
+          - { name: whatsapp, label: "WhatsApp number (digits only, e.g. 2349022031420)", widget: string }
+          - name: socials
+            label: Social media links
+            widget: object
+            fields:
+              - { name: youtube, label: YouTube, widget: string }
+              - { name: facebook, label: Facebook, widget: string }
+              - { name: instagram, label: Instagram, widget: string }
+              - { name: tiktok, label: TikTok, widget: string }
+              - { name: telegram, label: Telegram, widget: string }
+          - name: live
+            label: Live stream
+            widget: object
+            fields:
+              - { name: youtubeChannelId, label: "YouTube channel ID", widget: string }
+              - { name: forceLive, label: "Show 'LIVE NOW' on the website (turn on for unscheduled streams, off afterwards)", widget: boolean, default: false }
+              - { name: liveTitle, label: "Live title (optional)", widget: string, required: false }
+              - { name: facebookVideoUrl, label: "Facebook live video link (optional — paste when streaming on Facebook)", widget: string, required: false }
+              - { name: preferred, label: "Default player", widget: select, options: [youtube, facebook], default: youtube }
+          - name: accounts
+            label: "Official bank accounts (shown on the Give page)"
+            widget: list
+            summary: "{{label}} — {{number}}"
+            fields:
+              - { name: id, label: "ID (offering, building-ngn, building-usd …)", widget: string }
+              - { name: label, label: Label, widget: string }
+              - { name: bank, label: Bank, widget: string }
+              - { name: number, label: "Account number", widget: string }
+              - { name: name, label: "Account name", widget: string }
+              - { name: currency, label: Currency, widget: select, options: [NGN, USD, GBP, EUR] }
+              - { name: note, label: Note, widget: string, required: false }
+              - { name: banner, label: "Account card image", widget: image, required: false }
+              - { name: scope, label: "Where to show it", widget: select, options: [{ label: "Give page (general)", value: general }, { label: "Only on a programme's page", value: programme }], default: general }
+          - { name: antiScam, label: "Anti-scam notice", widget: text }
+          - name: foodInTheHouse
+            label: "Food in the House offering"
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: when, label: When, widget: string }
+              - { name: cash, label: "How to give in cash", widget: text }
+              - { name: kind, label: "How to give in kind", widget: text }
+          - name: specialRequests
+            label: "Special requests (Give page)"
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Item, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: narration, label: "Narration to use when transferring", widget: string, required: false }
+              - { name: icon, label: Icon, widget: select, options: [heart, users, video, camera, radio, mic, music, book, building, sliders, sparkle], default: heart }
+          - name: partnership
+            label: Partnership
+            widget: object
+            fields:
+              - { name: enabled, label: "Show the partnership section", widget: boolean, default: true }
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+
+      - name: building
+        label: "🏗️ Building project"
+        file: content/building.json
+        fields:
+          - { name: headline, label: Headline, widget: string }
+          - { name: scripture, label: Scripture, widget: string }
+          - { name: description, label: Description, widget: text }
+          - { name: showProgress, label: "Show fundraising progress bar", widget: boolean, default: true }
+          - { name: goal, label: "Target (₦)", widget: number, value_type: int }
+          - { name: raised, label: "Raised so far (₦) — update this as money comes in", widget: number, value_type: int }
+          - name: renders
+            label: "Pictures of the proposed building"
+            widget: list
+            summary: "{{caption}}"
+            fields:
+              - { name: image, label: Picture, widget: image, media_folder: /site/assets/uploads/building, public_folder: /assets/uploads/building }
+              - { name: caption, label: Caption, widget: string }
+          - name: plans
+            label: "Floor plans"
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: image, label: Plan, widget: image, media_folder: /site/assets/uploads/building, public_folder: /assets/uploads/building }
+              - { name: title, label: Title, widget: string }
+              - { name: caption, label: Caption, widget: text }
+          - { name: estimateTitle, label: "Budget heading", widget: string }
+          - { name: estimateNote, label: "Budget note", widget: text }
+          - name: materials
+            label: "Materials"
+            widget: list
+            summary: "{{item}} — ₦{{total}}"
+            fields:
+              - { name: item, label: Material, widget: string }
+              - { name: qty, label: Quantity, widget: string, required: false }
+              - { name: unitPrice, label: "Unit price (₦, 0 if none)", widget: number, value_type: int, default: 0 }
+              - { name: total, label: "Total (₦)", widget: number, value_type: int }
+          - name: workmanship
+            label: "Workmanship"
+            widget: list
+            summary: "{{item}} — ₦{{cost}}"
+            fields:
+              - { name: item, label: "Nature of work", widget: string }
+              - { name: cost, label: "Cost (₦)", widget: number, value_type: int }
+
+      - name: church
+        label: "⛪ Services, leadership, units & departments"
+        file: content/church.json
+        fields:
+          - name: services
+            label: "Services & special programmes (recurring)"
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { name: id, label: "ID (no spaces)", widget: string }
+              - { name: name, label: Name, widget: string }
+              - { name: kind, label: "Group", widget: select, options: [{ label: "Weekly service", value: weekly }, { label: "Monthly special", value: monthly }, { label: "Periodic (date announced)", value: periodic }] }
+              - { name: rule, label: "Repeats", widget: select, options: [{ label: "Every week", value: weekly }, { label: "Monthly (nth weekday)", value: monthly }, { label: "Date announced", value: announced }] }
+              - { name: weekday, label: "Day", widget: select, options: [{ label: Sunday, value: 0 }, { label: Monday, value: 1 }, { label: Tuesday, value: 2 }, { label: Wednesday, value: 3 }, { label: Thursday, value: 4 }, { label: Friday, value: 5 }, { label: Saturday, value: 6 }] }
+              - { name: nth, label: "Which week of the month (1 = first, 2 = second, -1 = last; 0 for weekly)", widget: number, value_type: int, default: 0 }
+              - { name: time, label: "Start time (24h, e.g. 17:30)", widget: string }
+              - { name: durationMins, label: "Duration (minutes)", widget: number, value_type: int, default: 120 }
+              - { name: live, label: "Usually streamed live", widget: boolean, default: true }
+              - { name: summary, label: Summary, widget: text }
+              - { name: image, label: Banner, widget: image }
+          - name: leaders
+            label: Leadership
+            widget: list
+            summary: "{{role}} — {{name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: role, label: Role, widget: string }
+              - { name: photo, label: Photo, widget: image, required: false }
+              - { name: featured, label: "Feature large (lead pastor)", widget: boolean, default: false }
+              - { name: bio, label: "Notes / bio", widget: text }
+          - name: units
+            label: Units
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { name: id, label: "ID (no spaces)", widget: string }
+              - { name: name, label: Name, widget: string }
+              - { name: icon, label: "Icon (if no photo)", widget: select, options: [book, scroll, camera, sliders, music, sparkle, users, heart, mic, globe], default: users }
+              - { name: photo, label: Photo, widget: image, required: false }
+              - { name: tagline, label: Tagline, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: librarian, label: "Show 'How to borrow' (library)", widget: boolean, default: false, required: false }
+          - name: departments
+            label: Departments
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { name: id, label: "ID (no spaces)", widget: string }
+              - { name: name, label: Name, widget: string }
+              - { name: photo, label: Photo, widget: image, required: false }
+              - { name: ages, label: "Ages / who", widget: string }
+              - { name: description, label: Description, widget: text }
+
+      - name: library
+        label: "📚 Library catalogue"
+        file: content/library.json
+        fields:
+          - { name: intro, label: Intro, widget: text }
+          - { name: librarian, label: "Librarian's name", widget: string, required: false }
+          - name: books
+            label: Books
+            widget: list
+            required: false
+            summary: "{{title}} — {{author}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: author, label: Author, widget: string, required: false }
+              - { name: available, label: "Available to borrow", widget: boolean, default: true }

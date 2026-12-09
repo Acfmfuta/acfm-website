@@ -1,0 +1,123 @@
+{
+  "churchName": "All Christian Fellowship Ministry",
+  "shortName": "ACFM FUTA",
+  "assembly": "FUTA Assembly",
+  "tagline": "We preach, teach and pray",
+  "motto": "A ministry with a difference — a centre of excellence.",
+  "anchorScripture": "But speak thou the things which become sound doctrine. — Titus 2:1",
+  "address": "ACFM Auditorium, off Apatapiti Layout, Opp. Jesus Palace Hostel, Alaba Layout, FUTA Southgate, Akure, Ondo State, Nigeria",
+  "mapQuery": "Jesus Palace Hostel, Alaba Layout, FUTA Southgate, Akure",
+  "email": "acfmfuta@gmail.com",
+  "phone": "+234 902 203 1420",
+  "whatsapp": "2349022031420",
+  "socials": {
+    "youtube": "https://www.youtube.com/@acfmfuta",
+    "facebook": "https://www.facebook.com/acfmfuta",
+    "instagram": "https://www.instagram.com/acfmfuta",
+    "tiktok": "https://www.tiktok.com/@acfmfuta",
+    "telegram": "https://t.me/acfmfuta"
+  },
+  "live": {
+    "youtubeChannelId": "UC_Hej4oYVpIdKd3Of_7_f7w",
+    "forceLive": false,
+    "liveTitle": "",
+    "facebookVideoUrl": "",
+    "preferred": "youtube"
+  },
+  "accounts": [
+    {
+      "id": "offering",
+      "label": "Church main account",
+      "bank": "Wema Bank",
+      "number": "0248124607",
+      "name": "All Christian Fellowship Ministry, FUTA Branch",
+      "currency": "NGN",
+      "note": "For offerings, tithes, donations and seeds of faith. Please state the purpose in your transfer narration (for example: OFFERING, TITHE, SEED OF FAITH or DONATION).",
+      "banner": "/assets/uploads/downloads/offering-account.jpg",
+      "scope": "general"
+    },
+    {
+      "id": "online-offering",
+      "label": "Online offering",
+      "bank": "Wema Bank",
+      "number": "0288123787",
+      "name": "All Christian World Missionary Outreach International",
+      "currency": "NGN",
+      "note": "For giving your offering online. Please state the purpose in your transfer narration.",
+      "banner": "/assets/uploads/downloads/online-offering-account.webp",
+      "scope": "general"
+    },
+    {
+      "id": "building-ngn",
+      "label": "Building Project — Naira",
+      "bank": "Wema Bank",
+      "number": "0437985530",
+      "name": "All Christian Fellowship Ministry FUTA Building Project",
+      "currency": "NGN",
+      "note": "Only for the new church auditorium building project.",
+      "banner": "/assets/uploads/downloads/building-account.jpg",
+      "scope": "general"
+    },
+    {
+      "id": "building-usd",
+      "label": "Building Project — Dollar",
+      "bank": "Wema Bank",
+      "number": "0622047801",
+      "name": "All Christian Fellowship Ministry FUTA Building Project",
+      "currency": "USD",
+      "note": "Domiciliary (USD) account for friends and partners abroad.",
+      "banner": "/assets/uploads/downloads/building-account.jpg",
+      "scope": "general"
+    },
+    {
+      "id": "children-2026",
+      "label": "Children & Teenagers Programme 2026",
+      "bank": "Opay",
+      "number": "7062210800",
+      "name": "Modupe Motunlayo Adeola-Alo",
+      "currency": "NGN",
+      "note": "The only account for the Children & Teenagers End-of-Year Programme 2026. Please do not use it for other giving.",
+      "banner": "",
+      "scope": "programme"
+    }
+  ],
+  "antiScam": "ACFM FUTA will never ask you to pay into any account other than the ones listed on this page. No pastor, worker or member will privately send you a different account number, ask for your card details or OTP, or ask you to pay for prayers or miracles. If anyone does, it is a scam — please report it to us immediately on WhatsApp.",
+  "hotline": "+234 902 203 1420",
+  "partnership": {
+    "enabled": true,
+    "title": "Become a partner",
+    "text": "Partner with ACFM FUTA to keep the gospel going out on campus and beyond: student outreach, the building project, media and welfare. If the Lord is leading you to partner with us, call or WhatsApp the church hotline and we will reach out to you personally."
+  },
+  "foodInTheHouse": {
+    "title": "Food in the House",
+    "when": "Every fourth Sunday",
+    "cash": "Transfer to the church main account (Wema Bank 0248124607) with the description FOOD IN THE HOUSE.",
+    "kind": "Bring foodstuff and other goods to church on the fourth Sunday of the month: rice, beans, garri, oil, tinned food and other provisions."
+  },
+  "specialRequests": [
+    {
+      "title": "Banquet chairs",
+      "icon": "users",
+      "description": "Comfortable banquet chairs for the church auditorium, so every worshipper has a good seat.",
+      "narration": "CHAIRS"
+    },
+    {
+      "title": "Televisions",
+      "icon": "video",
+      "description": "TV screens for the auditorium and overflow areas, for scriptures, song lyrics and announcements.",
+      "narration": "TVS"
+    },
+    {
+      "title": "Cameras and lenses",
+      "icon": "camera",
+      "description": "Cameras and lenses for the Media Unit, to keep every service streaming clearly to YouTube and Facebook.",
+      "narration": "MEDIA CAMERAS"
+    },
+    {
+      "title": "Comms unit headsets",
+      "icon": "radio",
+      "description": "Wireless intercom headsets (such as Godox or SkyTalk EAR5S) so the media, technical and ushering teams can coordinate during service.",
+      "narration": "COMMS UNIT"
+    }
+  ]
+}
