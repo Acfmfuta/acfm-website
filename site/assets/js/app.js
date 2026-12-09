@@ -503,14 +503,16 @@ function forms() {
     f.addEventListener('submit', async (e) => {
       e.preventDefault(); const status = $('.form-status', f), btn = $('button[type=submit]', f);
       if (!f.checkValidity()) { status.className = 'form-status err'; status.textContent = 'Please fill in the required fields.'; f.reportValidity(); return; }
-      const data = Object.fromEntries(new FormData(f)); if (data._honey) return;
+      // A field ticked more than once (checkbox groups) keeps every value, joined.
+      const data = {}; for (const [k, v] of new FormData(f)) data[k] = k in data ? `${data[k]}, ${v}` : v;
+      if (data._honey) return;
       data._template = 'table'; data._captcha = 'false'; data.source = location.href; if (data.email) data._replyto = data.email;
       btn.disabled = true; status.className = 'form-status'; status.textContent = 'Sending…';
       try {
         const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || 'Failed');
-        status.className = 'form-status ok'; status.textContent = f.dataset.form === 'contact' ? 'Received. We are standing with you in prayer. 🙏' : 'Sent! We will reach out to you shortly.'; f.reset();
+        status.className = 'form-status ok'; status.textContent = f.dataset.form === 'contact' ? 'Received. We are standing with you in prayer. 🙏' : f.dataset.form === 'welcome' ? 'Thank you! We have received your message, and someone from the church will be in touch soon. Watch your email. 🙏' : 'Sent! We will reach out to you shortly.'; f.reset();
       } catch (err) { status.className = 'form-status err'; status.innerHTML = `Couldn't send right now. Please message us on <a class="link-arrow" href="https://wa.me/2349022031420" target="_blank" rel="noopener">WhatsApp</a> instead.`; }
       btn.disabled = false;
     });

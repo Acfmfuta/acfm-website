@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACFM FUTA — the website and app, step by step</title>
+<link rel="icon" href="assets/img/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- The site's own fonts: fallback metrics would move the pointer's aims. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="step-window.css">
+<link rel="stylesheet" href="demo-site.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="acx-page-body">
+<main class="acx-main">
+  <header class="acx-intro">
+    <p class="acx-eyebrow">ACFM FUTA · website and app</p>
+    <h1 class="acx-title">acfmfuta.org, <em>step by step</em></h1>
+    <p class="acx-lede">Open the site, set a reminder for Sunday service, copy the church account, ask Efzy where the church is, and open the app.</p>
+  </header>
+
+  <div id="acx-demo" class="acx-demo"></div>
+
+  <div class="acx-controls">
+    <button type="button" class="acx-play" id="acx-play" aria-label="Pause">Pause</button>
+    <label class="acx-scrub"><span class="acx-sr">Scrub through the demo</span><input id="acx-scrub" type="range" min="0" max="1000" step="1" value="0"></label>
+    <span class="acx-time" id="acx-time">0:00</span>
+  </div>
+</main>
+
+<script src="markup.js"></script>
+<script src="step-window.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
