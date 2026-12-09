@@ -175,6 +175,12 @@ async function build() {
   data('blog', posts.map(({ body, ...p }) => p));
   data('excerpts', excerpts);
   data('donations', donations);
+  // announcements for the mobile app (edited in /admin), hidden after their 'until' day
+  const today = new Date().toISOString().slice(0, 10);
+  const announcements = folder(path.join(CONTENT, 'announcements')).filter((a) => a.title && (!a.until || a.until >= today))
+    .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (b.date || '').localeCompare(a.date || ''))
+    .map(({ slug, title, body, date, until, pinned, link }) => ({ id: slug, title, body: body || '', date: date || '', until: until || '', pinned: !!pinned, link: link || '' }));
+  data('announcements', announcements);
 
   // pages
   const pagesDir = path.join(SITE, 'pages');
