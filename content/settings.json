@@ -37,17 +37,6 @@
       "scope": "general"
     },
     {
-      "id": "online-offering",
-      "label": "Online offering",
-      "bank": "Wema Bank",
-      "number": "0288123787",
-      "name": "All Christian World Missionary Outreach International",
-      "currency": "NGN",
-      "note": "For giving your offering online. Please state the purpose in your transfer narration.",
-      "banner": "/assets/uploads/downloads/online-offering-account.webp",
-      "scope": "general"
-    },
-    {
       "id": "building-ngn",
       "label": "Building Project — Naira",
       "bank": "Wema Bank",
