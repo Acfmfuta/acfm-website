@@ -1,4 +1,4 @@
-import { Linking, View } from 'react-native';
+import { Linking, Platform, View } from 'react-native';
 import { C } from '@/constants/theme';
 import { isOn } from '@/lib/reminders';
 import { whenLabel, type Occurrence } from '@/lib/schedule';
@@ -36,7 +36,7 @@ export function EventCard({ o }: { o: Occurrence }) {
         </View>
       </View>
       <View style={{ flexDirection: 'row', gap: 8 }}>
-        <Btn style={{ flex: 1 }} label={on ? 'Reminder on' : 'Remind me'} kind={on ? 'done' : 'primary'} icon={on ? 'alarm' : 'alarm-outline'} onPress={toggle} />
+        {Platform.OS !== 'web' ? <Btn style={{ flex: 1 }} label={on ? 'Reminder on' : 'Remind me'} kind={on ? 'done' : 'primary'} icon={on ? 'alarm' : 'alarm-outline'} onPress={toggle} /> : null}
         <Btn style={{ flex: 1 }} label="Add to calendar" kind="ghost" onPress={() => addToCalendar(o)} />
       </View>
     </View>

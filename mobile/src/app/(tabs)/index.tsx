@@ -1,7 +1,8 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Linking, Pressable, ScrollView, Share, View } from 'react-native';
+import { ActivityIndicator, Linking, Platform, Pressable, ScrollView, Share, View } from 'react-native';
+import { addToCalendar } from '@/components/event-card';
 import { Btn, Card, Eyebrow, Icon, RoundBtn, Row, Screen, T } from '@/components/ui';
 import { C, F, SITE } from '@/constants/theme';
 import { url } from '@/lib/api';
@@ -70,7 +71,7 @@ export default function Home() {
           </View>
         </Row>
         <Row style={{ gap: 8 }}>
-          <RoundBtn icon="alarm-outline" label="Reminder settings" onPress={() => router.push('/reminders')} />
+          {Platform.OS !== 'web' ? <RoundBtn icon="alarm-outline" label="Reminder settings" onPress={() => router.push('/reminders')} /> : null}
           <RoundBtn icon="notifications-outline" label={`Announcements, ${notices.length}`} badge={notices.length || undefined} onPress={() => router.push('/announcements')} />
         </Row>
       </Row>
@@ -102,7 +103,7 @@ export default function Home() {
                   <Count n={Math.floor((left % 864e5) / 3600e3)} label="hours" />
                   <Count n={Math.floor((left % 3600e3) / 60000)} label="mins" />
                 </Row>
-                <Btn label={remindOn ? `Reminder set · ${leadLabel(prefs.leadMins).replace('in ', '')} before` : 'Remind me'} kind={remindOn ? 'done' : 'primary'} icon="alarm-outline" onPress={toggleRemind} />
+                {Platform.OS === 'web' ? <Btn label="Add to calendar" icon="calendar-outline" onPress={() => addToCalendar(next)} /> : <Btn label={remindOn ? `Reminder set · ${leadLabel(prefs.leadMins).replace('in ', '')} before` : 'Remind me'} kind={remindOn ? 'done' : 'primary'} icon="alarm-outline" onPress={toggleRemind} />}
               </>
             )}
           </View>

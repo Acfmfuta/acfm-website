@@ -1,0 +1,87 @@
+<!--page {"title":"Get the ACFM FUTA App — Android & iPhone","desc":"Download the free ACFM FUTA church app: upcoming programmes, the calendar, a one-year Bible plan, the daily nugget, sermons, announcements and giving. For Android and iPhone.","nav":"get-app","image":"/assets/img/icon-512.png"}-->
+<style>
+.ga-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.ga-card{display:flex;flex-direction:column;gap:18px;padding:28px;border-radius:calc(var(--r) + 6px);border:1px solid var(--line-2);background:var(--surface);transition:border-color .3s}
+.ga-card.is-mine{border-color:var(--sky);background:linear-gradient(160deg,color-mix(in srgb,var(--sky) 12%,var(--surface)),var(--surface) 55%)}
+.ga-card header{display:flex;align-items:center;gap:14px}
+.ga-card header svg{width:34px;height:34px;flex:none;color:var(--sky)}
+.ga-card h2{font:700 24px var(--f-display);margin:0}
+.ga-tag{display:none;font:600 11px var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.ga-card.is-mine .ga-tag{display:block}
+.ga-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.ga-steps li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;color:var(--muted);line-height:1.5}
+.ga-steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--sky) 18%,transparent);color:var(--text);font:700 14px var(--f-display)}
+.ga-steps b{color:var(--text)}
+.ga-note{font-size:14px;color:var(--muted);padding:12px 14px;border-radius:var(--r);background:color-mix(in srgb,var(--gold, #f6b93b) 10%,transparent)}
+.ga-card .btn{align-self:flex-start}
+.ga-feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.ga-feat li{padding:18px;border-radius:var(--r);border:1px solid var(--line-2)}
+.ga-feat b{display:block;font:700 17px var(--f-display);margin-bottom:4px}
+.ga-feat span{color:var(--muted);font-size:14px;line-height:1.5}
+.ga-icon{width:96px;height:96px;border-radius:24px;box-shadow:0 14px 40px -14px rgba(0,0,0,.55)}
+</style>
+
+<section class="page-hero">
+  <div class="wrap stack" style="--s:20px">
+    <img class="ga-icon fade-in" src="/assets/img/icon-192.png" alt="" width="96" height="96">
+    <p class="eyebrow fade-in">Free for Android &amp; iPhone</p>
+    <h1 class="h1 fade-in" style="--d:1">Get the <em>ACFM FUTA app</em></h1>
+    <p class="lead fade-in" style="--d:2;max-width:56ch">Upcoming programmes, the church calendar, a one-year Bible plan, the daily nugget, sermons, announcements and giving, all in your pocket.</p>
+  </div>
+</section>
+
+<section class="section tight" id="install"><div class="wrap">
+  <div class="ga-cards">
+    <article class="ga-card reveal" data-os="android">
+      <header>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.4.4 0 00-.69-.4l-1.87 3.22A11.4 11.4 0 0012 8.1c-1.77 0-3.43.39-4.88 1.02L5.25 5.9a.4.4 0 00-.69.4L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+        <div><span class="ga-tag">Your phone</span><h2>Android</h2></div>
+      </header>
+      <a class="btn btn-primary" href="https://github.com/Acfmfuta/acfm-website/releases/latest/download/acfm-futa.apk" download><svg aria-hidden="true"><use href="#i-download"/></svg>Download the app (104 MB)</a>
+      <ol class="ga-steps">
+        <li><span>Tap <b>Download the app</b> and wait for it to finish.</span></li>
+        <li><span>Open the downloaded file <b>acfm-futa.apk</b>. If your phone asks, allow installs from your browser or file manager.</span></li>
+        <li><span>Tap <b>Install</b>, then <b>Open</b>. Turn on notifications to get service reminders.</span></li>
+      </ol>
+      <p class="ga-note">Had the older ACFM FUTA app? Uninstall it first, then install this one.</p>
+    </article>
+
+    <article class="ga-card reveal" style="--i:1" data-os="ios">
+      <header>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 2.99.72 1.23-.02 2.01-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.39-3.69zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+        <div><span class="ga-tag">Your phone</span><h2>iPhone</h2></div>
+      </header>
+      <a class="btn btn-primary" href="/app/"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Open the app</a>
+      <ol class="ga-steps">
+        <li><span>On your iPhone, open <b>acfmfuta.org/app</b> in <b>Safari</b>.</span></li>
+        <li><span>Tap the <b>Share</b> button (the square with an arrow pointing up) at the bottom of the screen.</span></li>
+        <li><span>Scroll down and tap <b>Add to Home Screen</b>, then tap <b>Add</b>.</span></li>
+        <li><span>The ACFM FUTA icon is now on your home screen. Tap it to open the app full screen.</span></li>
+      </ol>
+      <p class="ga-note">On iPhone the app can't ring service reminders. Tap <b>Add to calendar</b> on any service or programme and your phone's calendar will remind you.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="section tight"><div class="wrap stack" style="--s:22px">
+  <h2 class="h2 reveal">What's <em>inside</em></h2>
+  <ul class="ga-feat">
+    <li class="reveal"><b>Programmes &amp; calendar</b><span>Every service and special programme, with a countdown to the next one.</span></li>
+    <li class="reveal" style="--i:1"><b>Bible in one year</b><span>Today's readings in the KJV, with your progress saved.</span></li>
+    <li class="reveal" style="--i:2"><b>Daily nugget</b><span>A short word for the day to read and share.</span></li>
+    <li class="reveal" style="--i:3"><b>Sermons</b><span>Audio messages and service videos.</span></li>
+    <li class="reveal" style="--i:4"><b>Announcements</b><span>The weekly notices from church.</span></li>
+    <li class="reveal" style="--i:5"><b>Give &amp; partner</b><span>Church accounts to copy, and partnership pledges.</span></li>
+  </ul>
+  <div class="row reveal"><a class="btn" href="https://wa.me/?text=Get%20the%20ACFM%20FUTA%20church%20app%20for%20Android%20or%20iPhone%3A%20https%3A%2F%2Facfmfuta.org%2Fget-app%2F" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Share on WhatsApp</a></div>
+</div></section>
+
+<script>
+(() => {
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const os = ios ? 'ios' : /Android/.test(ua) ? 'android' : '';
+  const card = os && document.querySelector(`.ga-card[data-os="${os}"]`);
+  if (card) { card.classList.add('is-mine'); card.parentNode.prepend(card); }
+})();
+</script>

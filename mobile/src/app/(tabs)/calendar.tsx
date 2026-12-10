@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Platform, Pressable, Text, View } from 'react-native';
 import { EventCard } from '@/components/event-card';
 import { Icon, RoundBtn, Row, Screen, T } from '@/components/ui';
 import { C, F } from '@/constants/theme';
@@ -36,7 +36,7 @@ export default function CalendarScreen() {
     <Screen>
       <Row style={{ justifyContent: 'space-between' }}>
         <T variant="h1">Calendar</T>
-        <RoundBtn icon="alarm-outline" label="Reminder settings" onPress={() => router.push('/reminders')} />
+        {Platform.OS !== 'web' ? <RoundBtn icon="alarm-outline" label="Reminder settings" onPress={() => router.push('/reminders')} /> : null}
       </Row>
 
       <View style={{ backgroundColor: C.card, borderRadius: 24, padding: 12 }}>
